@@ -11,6 +11,38 @@ I work on that layer: interruption, conformance and what a consumer is left hold
 
 Each of these is a link, and each says what it did **not** establish as well as what it did.
 
+**[flare-collection/flare-redact · GHSA-2jx3-6xv8-798v](https://github.com/flare-collection/flare-redact/security/advisories/GHSA-2jx3-6xv8-798v)**
+— medium-severity advisory reported privately and credited; fixed across Node, Python, Go and
+Rust in `1.7.0` ([#17](https://github.com/flare-collection/flare-redact/pull/17)).
+
+Default-on detectors masked canonical forms while emitting spaced IBANs (and grouped IDs
+under `enable: ["pii"]`) verbatim, and `private_key` emitted the body when the PEM `END`
+footer was mismatched or missing. Limit: **tested with synthetic / ISO example inputs against
+the default policy and `enable: ["pii"]`**, not a full audit of every detector or engine.
+
+**[babel/babel#18012](https://github.com/babel/babel/issues/18012)** (and
+[discussion #18321](https://github.com/babel/babel/discussions/18321)) — provenance commit
+mismatch fixed in Babel `8.1.6` and `7.29.18`.
+
+Releases published through `workflow_dispatch` attested `GITHUB_SHA` from the triggering event
+rather than the version commit created later in the run, so following the attestation back
+landed on an earlier version's tree. Limit: **not a security failure** — signatures were valid
+and the tarballs were built from the right tree.
+
+**[stackblitz-labs/pkg.pr.new#557](https://github.com/stackblitz-labs/pkg.pr.new/issues/557)**
+— fixed in [#571](https://github.com/stackblitz-labs/pkg.pr.new/pull/571).
+
+Preview builds were labelled with the head SHA while built from the merge ref, with nothing in
+the output saying so. Limit: **a labelling gap**, not a build failure.
+
+**[ninadphalak/LLM-Shield-Proxy#143](https://github.com/ninadphalak/LLM-Shield-Proxy/issues/143)**
+— first outside run of `chunk-invariance`; README updated in
+[#244](https://github.com/ninadphalak/LLM-Shield-Proxy/pull/244) (`twoPartSplits` /
+`allSplits` return generators, so `.length` prints `NaN`), with follow-up PRs
+[#622](https://github.com/ninadphalak/LLM-Shield-Proxy/pull/622) (`ADOPTERS.md`) and
+[#623](https://github.com/ninadphalak/LLM-Shield-Proxy/pull/623) (`fromTransformStream`
+example) open.
+
 **[ag-ui-protocol/ag-ui#2354](https://github.com/ag-ui-protocol/ag-ui/pull/2354#issuecomment-5849020368)**
 — a false positive in an open fix, found by probing the one branch its own test could not
 reach.
